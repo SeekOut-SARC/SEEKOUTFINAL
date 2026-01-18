@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Verification</title>
+
+<style>
+    body {
+        background-color: black;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 60px;
+    }
+
+    h1 {
+        font-size: 2.2em;
+        margin-bottom: 20px;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 18px;
+        text-align: center;
+        text-transform: uppercase;
+        border: none;
+        outline: none;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 25px;
+        font-size: 16px;
+        background: #e50914;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    #endBox {
+        display: none;
+        margin-top: 30px;
+    }
+
+    a {
+        color: #00ffcc;
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    footer {
+        margin-top: 60px;
+        font-size: 1em;
+        color: gray;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Final Verification</h1>
+
+<p id="status">Enter the final location code</p>
+
+<input id="codeInput" placeholder="ENTER CODE">
+<br>
+<button onclick="verifyCode()">VERIFY</button>
+
+<div id="endBox">
+    <p style="font-size:22px;">🎉 Trail Completed!</p>
+    <p>Click below to proceed:</p>
+    <a href="https://your-link-here.com" target="_blank">
+        👉 CONTINUE
+    </a>
+</div>
+
+<script>
+const correctCode = "786GAU";   // 🔐 FINAL CODE
+
+function verifyCode() {
+    const userCode = document.getElementById("codeInput").value.trim().toUpperCase();
+
+    if (userCode === correctCode) {
+
+        document.getElementById("status").innerText = "✅ Location verified!";
+        document.getElementById("endBox").style.display = "block";
+
+        // hide input after success
+        document.getElementById("codeInput").style.display = "none";
+        document.querySelector("button").style.display = "none";
+
+    } else {
+        document.getElementById("status").innerText = "❌ Incorrect location. Try again.";
+    }
+}
+</script>
+
+<footer>
+Designed with ❤️ by SARC team :)
+</footer>
+
+</body>
+</html>
